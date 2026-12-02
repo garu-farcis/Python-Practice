@@ -3,16 +3,15 @@
 Sample Input: [["a", [["b", 2], ["c", 3]]], ["d", 4]]
 Sample Output: {"a": {"b": 2, "c": 3}, "d": 4}"""
 
-def nested_dicts(my_list, p_key=""):
+def nested_dicts(my_list):
     my_dict={}
     for each in my_list:
         # new_key = p_key if p_key else each
         key=each[0]
         val=each[1]
-        if isinstance(each,list):
+        if isinstance(val,list):
             my_dict[key]=nested_dicts(val)
         else:
-
             my_dict[key]=val
 
     return my_dict
