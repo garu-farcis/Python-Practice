@@ -6,27 +6,19 @@ Sample Input: {"a": [1, {"b": 2, "c": [3, 4]}, 5], "d": 6}
 Sample Output: [1, 2, 3, 4, 5, 6]
 """
 def leaf_values(my_val):
-    l_val=[]
-    o_val=[]
-    if isinstance(my_val,dict):
-        for k,v in my_val.items():
-            if isinstance(v,list):
-                for each in v:
-                    l_val.extend(leaf_values(each))
-            elif isinstance(v,dict):
-                for i,j in v.items():
-                    l_val.extend(leaf_values(j))
-            else:
-                l_val.append(v)
-    else:
+    l_val = []
+
+    if isinstance(my_val, dict):
+        for v in my_val.values():
+            l_val.extend(leaf_values(v))
+
+    elif isinstance(my_val, list):
         for each in my_val:
-            if isinstance(each,list):
-                    l_val.extend(leaf_values(each))
-            elif isinstance(each,dict):
-                for i,j in each.items():
-                    l_val.extend(leaf_values(j))
-            else:
-                l_val.append(each)
+            l_val.extend(leaf_values(each))
+
+    else:
+        l_val.append(my_val)
+
     return l_val
 
 
