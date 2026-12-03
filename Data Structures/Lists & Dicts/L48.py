@@ -5,20 +5,32 @@ returns a list of all leaf values (values that are
 Sample Input: {"a": [1, {"b": 2, "c": [3, 4]}, 5], "d": 6}
 Sample Output: [1, 2, 3, 4, 5, 6]
 """
-def leaf_values(my_dict):
+def leaf_values(my_val):
     l_val=[]
     o_val=[]
-    for k,v in my_dict.items():
-        if isinstance(v,list):
-            for each in v:
-                l_val.append(leaf_values(each))
-        elif isinstance(v,dict):
-            for i,j in v.items():
-                l_val.append(leaf_values(j))
-        else:
-            l_val.append(v)
+    if isinstance(my_val,dict):
+        for k,v in my_val.items():
+            if isinstance(v,list):
+                for each in v:
+                    l_val.extend(leaf_values(each))
+            elif isinstance(v,dict):
+                for i,j in v.items():
+                    l_val.extend(leaf_values(j))
+            else:
+                l_val.append(v)
+    else:
+        for each in my_val:
+            if isinstance(each,list):
+                    l_val.extend(leaf_values(each))
+            elif isinstance(each,dict):
+                for i,j in each.items():
+                    l_val.extend(leaf_values(j))
+            else:
+                l_val.append(each)
     return l_val
 
 
 
 x={"a": [1, {"b": 2, "c": [3, 4]}, 5], "d": 6}
+result=leaf_values(x)
+print(result)
